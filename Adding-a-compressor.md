@@ -8,17 +8,8 @@ Example:
 ```
   mozJpegCompressor:
     class: IngoWalther\ImageMinifyApi\Compressor\MozJpegCompressor
-```
-## Add compressor to Minify
-Add a new "call" to the "minify"-Service
-
-```
-  minify:
-    class: IngoWalther\ImageMinifyApi\Minify\Minify
-    arguments: [@fileHandler]
-    calls:
-      - [addCompressor, [@mozJpegCompressor]]
-      - [addCompressor, [@yourCompressor]]
+    tags:
+        - { name: image.compressor, alias: jpeg}
 ```
 
 
